@@ -6,19 +6,27 @@ This script copies its roles into README.md, between the markers
 `<!-- cv:experience:start -->` and `<!-- cv:experience:end -->`.
 
 Only the fields this script knows are rendered, so anything unexpected in the JSON
-(an employer name, for example) can never reach the README.
+(an employer name, for example) can never reach the README. Markup inside those fields
+is escaped, and periods must be YYYY-MM.
 
 Usage:
     python3 scripts/sync_cv.py                   # fetch the published /cv.json
     python3 scripts/sync_cv.py --source cv.json  # use a local copy instead
     python3 scripts/sync_cv.py --check           # exit 1 when README.md is out of date
+
+Exits 2, without touching README.md, when the CV cannot be read or the README cannot
+be written.
 """
 
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
+import os
+import re
 import sys
+import tempfile
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,7 +35,23 @@ CV_URL = "https://devluismanuel.github.io/cv.json"
 START = "<!-- cv:experience:start -->"
 END = "<!-- cv:experience:end -->"
 README = Path(__file__).resolve().parent.parent / "README.md"
-ROLE_FIELDS = ("start", "end", "title", "domain", "summary")
+TEXT_FIELDS = ("title", "domain", "summary")
+YEAR_MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+# Markdown and HTML would read these as markup; a table cell shows them as text.
+MARKUP = str.maketrans(
+    {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\\": "\\\\",
+        "[": "\\[",
+        "]": "\\]",
+        "|": "\\|",
+        "*": "\\*",
+        "_": "\\_",
+        "`": "\\`",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -54,13 +78,21 @@ def _text(record: dict[str, object], field: str) -> str:
     return value.strip()
 
 
+def _year_month(record: dict[str, object], field: str) -> str:
+    value = _text(record, field)
+    if not YEAR_MONTH.fullmatch(value):
+        raise ValueError(f"Expected '{field}' as YYYY-MM, got {value!r}")
+    return value
+
+
 def _role(record: object) -> Role:
     if not isinstance(record, dict):
         raise TypeError("Each role must be an object")
     stack = record.get("stack")
     if not isinstance(stack, list) or not all(isinstance(item, str) for item in stack):
         raise ValueError("Expected 'stack' to be a list of strings")
-    start, end, title, domain, summary = (_text(record, field) for field in ROLE_FIELDS)
+    start, end = _year_month(record, "start"), _year_month(record, "end")
+    title, domain, summary = (_text(record, field) for field in TEXT_FIELDS)
     return Role(start, end, title, domain, summary, tuple(stack))
 
 
@@ -75,12 +107,15 @@ def parse_cv(payload: object) -> Cv:
     if not isinstance(roles, list) or not roles:
         raise ValueError("Expected 'roles' to be a non-empty list")
     return Cv(
-        years, _text(payload, "careerStart"), tuple(_role(item) for item in roles)
+        years,
+        _year_month(payload, "careerStart"),
+        tuple(_role(item) for item in roles),
     )
 
 
 def _cell(value: str) -> str:
-    return " ".join(value.split()).replace("|", "\\|")
+    """Flattens whitespace and escapes markup, so a cell can only ever show text."""
+    return " ".join(value.split()).translate(MARKUP)
 
 
 def _period(role: Role) -> str:
@@ -129,6 +164,36 @@ def _load(source: str | None) -> object:
         return json.loads(response.read().decode("utf-8"))
 
 
+def _write_atomically(path: Path, text: str) -> None:
+    """Writes beside the file, syncs it to disk, then swaps it in.
+
+    An interrupted run or a power loss never leaves a truncated README: it holds either
+    the old text or the new one (the directory is not fsynced, so a crash right after
+    the swap may keep the old text). A symlinked
+    README is updated through its target. The directory must be writable; the mode
+    bits carry over, ownership does not (the script runs as the file's owner).
+    """
+    target = path.resolve()
+    descriptor, temporary = tempfile.mkstemp(
+        dir=target.parent, prefix=f".{target.name}.", suffix=".tmp"
+    )
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, target.stat().st_mode & 0o777)
+        os.replace(temporary, target)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
+def _fail(error: Exception) -> int:
+    print(f"sync_cv: {error}", file=sys.stderr)
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Sync the README experience block from /cv.json."
@@ -147,9 +212,8 @@ def main(argv: list[str] | None = None) -> int:
         readme_path = Path(args.readme)
         current = readme_path.read_text(encoding="utf-8")
         updated = replace_block(current, render_experience(cv))
-    except (OSError, TypeError, ValueError) as error:
-        print(f"sync_cv: {error}", file=sys.stderr)
-        return 2
+    except (OSError, http.client.HTTPException, TypeError, ValueError) as error:
+        return _fail(error)
 
     if args.check:
         if updated != current:
@@ -162,7 +226,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if updated != current:
-        readme_path.write_text(updated, encoding="utf-8")
+        try:
+            _write_atomically(readme_path, updated)
+        except OSError as error:
+            return _fail(error)
         print(f"Updated {readme_path.name} with {len(cv.roles)} roles")
     else:
         print("README.md was already up to date")
