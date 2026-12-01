@@ -27,7 +27,7 @@
   <circle cx="40" cy="17.0" r="6" fill="#ffbd2e"/>
   <circle cx="60" cy="17.0" r="6" fill="#27c93f"/>
   <text x="464.0" y="21.0" text-anchor="middle"
-        fill="#8b949e" font-size="12">devluismanuel@dvloper: ~/profile — zsh</text>
+        fill="#8b949e" font-size="12">devluismanuel@vueltiao: ~/profile — zsh</text>
 
   <!-- prompt -->
   <text x="22" y="74.0" fill="#c9d1d9">
@@ -72,11 +72,11 @@
 <tspan x="52.4" y="521.0" fill="#8fc6bd">-</tspan><tspan x="60.0" y="521.0" fill="#35a491">=</tspan><tspan x="67.6" y="521.0" fill="#09977a">+</tspan><tspan x="75.2" y="521.0" fill="#00876c">*</tspan><tspan x="82.8" y="521.0" fill="#008c72">*</tspan><tspan x="90.4" y="521.0" fill="#00987b">*</tspan><tspan x="98.0" y="521.0" fill="#00a27f">+</tspan><tspan x="105.6" y="521.0" fill="#00a982">+</tspan><tspan x="113.2" y="521.0" fill="#00ae84">+</tspan><tspan x="120.8" y="521.0" fill="#00b284">+</tspan><tspan x="128.4" y="521.0" fill="#00c18b">=</tspan><tspan x="136.0" y="521.0" fill="#00c38a">=</tspan><tspan x="143.6" y="521.0" fill="#00c68d">=</tspan><tspan x="151.2" y="521.0" fill="#00a57f">+</tspan><tspan x="158.8" y="521.0" fill="#00aa80">+</tspan><tspan x="166.4" y="521.0" fill="#009876">*</tspan><tspan x="174.0" y="521.0" fill="#00846b">*</tspan><tspan x="181.6" y="521.0" fill="#00715c">#</tspan><tspan x="189.2" y="521.0" fill="#006856">#</tspan><tspan x="196.8" y="521.0" fill="#00765e">#</tspan><tspan x="204.4" y="521.0" fill="#009c76">+</tspan><tspan x="212.0" y="521.0" fill="#00b587">+</tspan><tspan x="219.6" y="521.0" fill="#00b988">+</tspan><tspan x="227.2" y="521.0" fill="#00b487">+</tspan><tspan x="234.8" y="521.0" fill="#00a582">+</tspan><tspan x="242.4" y="521.0" fill="#009b7e">*</tspan><tspan x="250.0" y="521.0" fill="#00a482">+</tspan><tspan x="257.6" y="521.0" fill="#00bc87">=</tspan><tspan x="265.2" y="521.0" fill="#00c68c">=</tspan><tspan x="272.8" y="521.0" fill="#00be8a">=</tspan><tspan x="280.4" y="521.0" fill="#00c786">=</tspan><tspan x="288.0" y="521.0" fill="#00c08b">=</tspan><tspan x="295.6" y="521.0" fill="#00c18c">=</tspan><tspan x="303.2" y="521.0" fill="#00c98c">=</tspan><tspan x="310.8" y="521.0" fill="#00c68d">=</tspan><tspan x="318.4" y="521.0" fill="#00c98c">=</tspan><tspan x="326.0" y="521.0" fill="#00c18c">=</tspan><tspan x="333.6" y="521.0" fill="#00b188">+</tspan><tspan x="341.2" y="521.0" fill="#00a683">+</tspan><tspan x="348.8" y="521.0" fill="#00997b">*</tspan><tspan x="356.4" y="521.0" fill="#008c72">*</tspan><tspan x="364.0" y="521.0" fill="#007d67">*</tspan><tspan x="371.6" y="521.0" fill="#006150">#</tspan><tspan x="379.2" y="521.0" fill="#006a57">#</tspan><tspan x="386.8" y="521.0" fill="#006d58">#</tspan><tspan x="394.4" y="521.0" fill="#75aba1">=</tspan>
     </text>
     <text xml:space="preserve">
-<tspan x="519.2" y="71.0"><tspan fill="#39d353" font-weight="bold">devluismanuel</tspan><tspan fill="#c9d1d9">@</tspan><tspan fill="#39d353" font-weight="bold">dvloper</tspan></tspan>
+<tspan x="519.2" y="71.0"><tspan fill="#39d353" font-weight="bold">devluismanuel</tspan><tspan fill="#c9d1d9">@</tspan><tspan fill="#39d353" font-weight="bold">vueltiao</tspan></tspan>
 <tspan x="519.2" y="86.0" fill="#8b949e">--------------------------</tspan>
 <tspan x="519.2" y="107.0" fill="#bc8cff" font-weight="bold">luis manuel zuñiga moreno</tspan>
 <tspan x="519.2" y="122.0"><tspan fill="#39c5cf">Role     </tspan><tspan fill="#c9d1d9">Senior Backend Engineer · Tech Lead</tspan></tspan>
-<tspan x="519.2" y="137.0"><tspan fill="#39c5cf">Exp      </tspan><tspan fill="#c9d1d9">10+ years · Founder @ DVLOPER (2016)</tspan></tspan>
+<tspan x="519.2" y="137.0"><tspan fill="#39c5cf">Exp      </tspan><tspan fill="#c9d1d9">10+ years · building backends since 2016</tspan></tspan>
 <tspan x="519.2" y="152.0"><tspan fill="#39c5cf">Loc      </tspan><tspan fill="#c9d1d9">Montería, Colombia · Remote · EN/ES</tspan></tspan>
 <tspan x="519.2" y="167.0"><tspan fill="#39c5cf">Now      </tspan><tspan fill="#c9d1d9">Fintech · SaaS · AI-driven backends</tspan></tspan>
 <tspan x="519.2" y="189.5" fill="#bc8cff" font-weight="bold">~/stack</tspan>
@@ -91,16 +91,16 @@
 <tspan x="519.2" y="332.0"><tspan fill="#39c5cf">AI       </tspan><tspan fill="#c9d1d9">OpenAI API · RAG · Prompt engineering</tspan></tspan>
 <tspan x="519.2" y="347.0"><tspan fill="#39c5cf">CI/CD    </tspan><tspan fill="#c9d1d9">GitHub Actions · Jenkins · Docker Swarm</tspan></tspan>
 <tspan x="519.2" y="369.5" fill="#bc8cff" font-weight="bold">~/highlights</tspan>
-<tspan x="519.2" y="384.5"><tspan fill="#39c5cf">Fintech  </tspan><tspan fill="#c9d1d9">fiat &lt;-&gt; stablecoin flows @ Flusso</tspan></tspan>
+<tspan x="519.2" y="384.5"><tspan fill="#39c5cf">Fintech  </tspan><tspan fill="#c9d1d9">fiat &lt;-&gt; stablecoin backend flows</tspan></tspan>
 <tspan x="519.2" y="399.5"><tspan fill="#39c5cf">Migrate  </tspan><tspan fill="#c9d1d9">Laravel 6→11 · PHP 7.2→8.1 · +30% perf</tspan></tspan>
-<tspan x="519.2" y="414.5"><tspan fill="#39c5cf">Lead     </tspan><tspan fill="#c9d1d9">backend team of 4 @ VML</tspan></tspan>
+<tspan x="519.2" y="414.5"><tspan fill="#39c5cf">Lead     </tspan><tspan fill="#c9d1d9">led a backend team of 4</tspan></tspan>
 <tspan x="519.2" y="437.0" fill="#bc8cff" font-weight="bold">~/reach</tspan>
-<tspan x="519.2" y="452.0"><tspan fill="#39c5cf">Web      </tspan><tspan fill="#c9d1d9">dvloper.com.co</tspan></tspan>
+<tspan x="519.2" y="452.0"><tspan fill="#39c5cf">Web      </tspan><tspan fill="#c9d1d9">devluismanuel.github.io</tspan></tspan>
 <tspan x="519.2" y="467.0"><tspan fill="#39c5cf">GitHub   </tspan><tspan fill="#c9d1d9">github.com/DevLuisManuel</tspan></tspan>
 <tspan x="519.2" y="482.0"><tspan fill="#39c5cf">LinkedIn </tspan><tspan fill="#c9d1d9">linkedin.com/in/devluism</tspan></tspan>
 <tspan x="519.2" y="497.0"><tspan fill="#39c5cf">Mail     </tspan><tspan fill="#c9d1d9">ing.luiszunigam@gmail.com</tspan></tspan>
-<tspan x="519.2" y="524.0" fill="#39d353">~ open to Tech Lead / Senior Backend / AI-integration roles</tspan>
-<tspan x="519.2" y="548.0" fill="#8b949e">last updated 16 Jul 2026, 22:08 UTC</tspan>
+<tspan x="519.2" y="524.0" fill="#39d353">~ open to remote contracts and tech lead roles</tspan>
+<tspan x="519.2" y="548.0" fill="#8b949e">last updated 01 Dec 2026, 16:35 UTC</tspan>
     </text>
   </g>
 

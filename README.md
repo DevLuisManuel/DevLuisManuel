@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./profile.svg" alt="devluismanuel@dvloper — neofetch --profile" width="920">
+<img src="./profile.svg" alt="devluismanuel@vueltiao — neofetch --profile" width="920">
 
 <br/>
 
-[![Web](https://img.shields.io/badge/dvloper.com.co-0d1117?style=for-the-badge&logo=googlechrome&logoColor=39d353)](https://dvloper.com.co)
+[![Web](https://img.shields.io/badge/devluismanuel.github.io-0d1117?style=for-the-badge&logo=googlechrome&logoColor=39d353)](https://devluismanuel.github.io)
 [![LinkedIn](https://img.shields.io/badge/devluism-0d1117?style=for-the-badge&logo=linkedin&logoColor=39c5cf)](https://linkedin.com/in/devluism)
 [![Mail](https://img.shields.io/badge/ing.luiszunigam-0d1117?style=for-the-badge&logo=gmail&logoColor=e3b341)](mailto:ing.luiszunigam@gmail.com)
 
@@ -31,7 +31,7 @@ final readonly class LuisManuel
 {
     public function __construct(
         public string $title    = 'Senior Backend Engineer · Tech Lead',
-        public string $company  = 'DVLOPER (Founder, 2016)',
+        public string $base     = 'Montería, Colombia (remote)',
         public int    $years    = 10,
         public array  $domains  = ['Fintech', 'SaaS', 'Multi-tenant', 'AI'],
         public array  $doctrine = ['SOLID', 'DDD', 'Event-driven', 'TDD'],
@@ -79,14 +79,22 @@ final readonly class LuisManuel
 
 ### `~ experience --highlights`
 
-| Where | Role | Impact |
-|-------|------|--------|
-| **Flusso Dynamic Group** | Sr. Technical Lead | Backend architecture for **fiat ⇄ stablecoin** fintech flows |
-| **DVLOPER** | Founder / Sr. Engineer | Built a software company delivering **SaaS & enterprise** from concept to prod |
-| **BookingAgent** | Sr. Engineer | Artist-search platform (Laravel 12 · PostgreSQL) + **OpenAI** enrichment |
-| **Iam Studio** | Sr. Engineer | US real-estate backend · **AWS Lambda (Python)** async workflows |
-| **VML** | Technical Lead | Led a **team of 4** · Laravel **6→11**, PHP **7.2→8.1** · **+30% perf** |
-| **GrowPro** | SSR Backend | Symfony · CRM integrations (Zoho, HubSpot) · **+40% automation** |
+<!-- cv:experience:start -->
+10 years of production backend work since 2016. Employer and client names are shared on request.
+
+| When | Role | Domain | What I did |
+|------|------|--------|------------|
+| 2025–2026 | **Senior technical lead** | Fintech | Led the backend architecture of a platform that moves money between fiat and stablecoins in both directions. Designed its APIs and integration flows and took it to production readiness. |
+| 2025 | **Senior software engineer** | Search, US market | Built and scaled an artist search platform for the US market, with OpenAI-powered pipelines that enrich profile data and automate content. |
+| 2024–2025 | **Senior software engineer** | Real estate, US market | Built the backend of a real estate platform serving web and mobile apps, and moved command-style processing to asynchronous workflows on AWS Lambda. |
+| 2023–2024 | **Backend developer** | Marketing automation | Built backend modules and CRM integrations with Zoho and HubSpot that raised marketing automation by 40%. |
+| 2022–2024 | **Technical lead** | Enterprise web platforms | Led a backend team of four and set up its code review practice. Upgraded Laravel 6 to 11 and PHP 7.2 to 8.1, then tuned queries and production issues for a 30% performance gain. |
+| 2021–2022 | **PHP developer** | Enterprise software | Designed a backend architecture on Laravel 8 and GraphQL, and standardized development with Docker and Jenkins pipelines. |
+| 2018–2021 | **Software project manager and engineer** | Enterprise systems | Led development teams and set their technical standards. Ran infrastructure on GCP, Proxmox and Docker Swarm, and built enterprise modules in Symfony and PostgreSQL. |
+| 2016–2017 | **Freelance software engineer** | Business applications | Built CRM systems and custom business applications for small companies, from the first conversation to production. |
+<!-- cv:experience:end -->
+
+<sub>Generated from <a href="https://devluismanuel.github.io/cv.json">devluismanuel.github.io/cv.json</a> by <code>scripts/sync_cv.py</code>. Full CV at <a href="https://devluismanuel.github.io">devluismanuel.github.io</a>.</sub>
 
 ### `~ what-i-bring`
 
@@ -120,6 +128,7 @@ final readonly class LuisManuel
 
 <sub>The portrait above is my pixel-art avatar, turned into <b>colored ASCII</b> by a Python
 script (<code>scripts/portrait.py</code>) and rendered into a terminal-style SVG
-(<code>scripts/build_svg.py</code>). Concepts &gt; code — even for a README.</sub>
+(<code>scripts/build_svg.py</code>). The experience table comes from my site's CV through
+<code>scripts/sync_cv.py</code>. Concepts &gt; code — even for a README.</sub>
 
 </div>
