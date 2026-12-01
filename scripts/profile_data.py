@@ -23,7 +23,7 @@ THEME = {
 }
 
 USER = "devluismanuel"
-HOST = "dvloper"
+HOST = "vueltiao"
 TITLE = f"{USER}@{HOST}: ~/profile"
 PROMPT_USER = f"{USER}@{HOST}"
 
@@ -34,7 +34,7 @@ SECTIONS: list[dict] = [
         "header": "luis manuel zuñiga moreno",
         "rows": [
             ("Role", "Senior Backend Engineer · Tech Lead"),
-            ("Exp", "10+ years · Founder @ DVLOPER (2016)"),
+            ("Exp", "10+ years · building backends since 2016"),
             ("Loc", "Montería, Colombia · Remote · EN/ES"),
             ("Now", "Fintech · SaaS · AI-driven backends"),
         ],
@@ -61,15 +61,15 @@ SECTIONS: list[dict] = [
     {
         "header": "~/highlights",
         "rows": [
-            ("Fintech", "fiat <-> stablecoin flows @ Flusso"),
+            ("Fintech", "fiat <-> stablecoin backend flows"),
             ("Migrate", "Laravel 6→11 · PHP 7.2→8.1 · +30% perf"),
-            ("Lead", "backend team of 4 @ VML"),
+            ("Lead", "led a backend team of 4"),
         ],
     },
     {
         "header": "~/reach",
         "rows": [
-            ("Web", "dvloper.com.co"),
+            ("Web", "devluismanuel.github.io"),
             ("GitHub", "github.com/DevLuisManuel"),
             ("LinkedIn", "linkedin.com/in/devluism"),
             ("Mail", "ing.luiszunigam@gmail.com"),
@@ -77,4 +77,4 @@ SECTIONS: list[dict] = [
     },
 ]
 
-FOOTER = "~ open to Tech Lead / Senior Backend / AI-integration roles"
+FOOTER = "~ open to remote contracts and tech lead roles"
