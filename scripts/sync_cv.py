@@ -167,7 +167,9 @@ def _load(source: str | None) -> object:
 def _write_atomically(path: Path, text: str) -> None:
     """Writes beside the file, syncs it to disk, then swaps it in.
 
-    An interrupted run or a power loss never leaves a truncated README. A symlinked
+    An interrupted run or a power loss never leaves a truncated README: it holds either
+    the old text or the new one (the directory is not fsynced, so a crash right after
+    the swap may keep the old text). A symlinked
     README is updated through its target. The directory must be writable; the mode
     bits carry over, ownership does not (the script runs as the file's owner).
     """

@@ -242,9 +242,23 @@ class MainTest(unittest.TestCase):
         self.assertIn("**Technical lead**", target.read_text(encoding="utf-8"))
 
     def test_flushes_the_new_readme_to_disk_before_swapping_it_in(self) -> None:
-        with mock.patch.object(sync_cv.os, "fsync", wraps=os.fsync) as fsync:
+        calls: list[str] = []
+        real_fsync, real_replace = os.fsync, os.replace
+
+        def fsync(descriptor: int) -> None:
+            calls.append("fsync")
+            real_fsync(descriptor)
+
+        def replace(source: str, destination: Path) -> None:
+            calls.append("replace")
+            real_replace(source, destination)
+
+        with (
+            mock.patch.object(sync_cv.os, "fsync", side_effect=fsync),
+            mock.patch.object(sync_cv.os, "replace", side_effect=replace),
+        ):
             self.assertEqual(self.run_main(), 0)
-        fsync.assert_called_once()
+        self.assertEqual(calls, ["fsync", "replace"])
 
     def test_keeps_the_readme_permissions(self) -> None:
         self.readme.chmod(0o640)
