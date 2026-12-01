@@ -14,7 +14,7 @@
 
 ### `~ whoami`
 
-Senior Backend Engineer & **Technical Lead** with **10+ years** building scalable,
+Senior Backend Engineer & **Technical Lead** with **11+ years** building scalable,
 production-ready systems in **PHP (Laravel · Symfony)**, APIs, and cloud
 architectures. Strong background in **SaaS platforms, fintech, multi-tenant
 applications, asynchronous processing**, and external integrations.
@@ -80,7 +80,7 @@ final readonly class LuisManuel
 ### `~ experience --highlights`
 
 <!-- cv:experience:start -->
-10 years of production backend work since 2016. Employer and client names are shared on request.
+11 years of production backend work since 2015. Employer and client names are shared on request.
 
 | When | Role | Domain | What I did |
 |------|------|--------|------------|
@@ -92,6 +92,7 @@ final readonly class LuisManuel
 | 2021–2022 | **PHP developer** | Enterprise software | Designed a backend architecture on Laravel 8 and GraphQL, and standardized development with Docker and Jenkins pipelines. |
 | 2018–2021 | **Software project manager and engineer** | Enterprise systems | Led development teams and set their technical standards. Ran infrastructure on GCP, Proxmox and Docker Swarm, and built enterprise modules in Symfony and PostgreSQL. |
 | 2016–2017 | **Freelance software engineer** | Business applications | Built CRM systems and custom business applications for small companies, from the first conversation to production. |
+| 2015–2016 | **Full stack engineer** | Education software | Kept a Java education platform stable on Hibernate and Struts, and improved its front-end usability. |
 <!-- cv:experience:end -->
 
 <sub>Generated from <a href="https://devluismanuel.github.io/cv.json">devluismanuel.github.io/cv.json</a> by <code>scripts/sync_cv.py</code>. Full CV at <a href="https://devluismanuel.github.io">devluismanuel.github.io</a>.</sub>

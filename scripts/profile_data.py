@@ -34,7 +34,7 @@ SECTIONS: list[dict] = [
         "header": "luis manuel zuñiga moreno",
         "rows": [
             ("Role", "Senior Backend Engineer · Tech Lead"),
-            ("Exp", "10+ years · building backends since 2016"),
+            ("Exp", "11+ years · building software since 2015"),
             ("Loc", "Montería, Colombia · Remote · EN/ES"),
             ("Now", "Fintech · SaaS · AI-driven backends"),
         ],
