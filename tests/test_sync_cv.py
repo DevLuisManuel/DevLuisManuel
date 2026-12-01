@@ -5,13 +5,17 @@ from __future__ import annotations
 import http.client
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from typing import Self
+from typing import TYPE_CHECKING
 from unittest import mock
+
+if TYPE_CHECKING:
+    from typing import Self
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -140,6 +144,13 @@ class RenderExperienceTest(unittest.TestCase):
         )
         self.assertNotIn("<img", rendered)
 
+    def test_escapes_emphasis_code_and_backslashes_too(self) -> None:
+        summary = r"*bold* _it_ `code` back\slash \| pipe"
+        rendered = sync_cv.render_experience(
+            sync_cv.parse_cv(cv_payload(role(summary=summary)))
+        )
+        self.assertIn(r"\*bold\* \_it\_ \`code\` back\\slash \\\| pipe", rendered)
+
 
 class ReplaceBlockTest(unittest.TestCase):
     def test_replaces_only_the_text_between_the_markers(self) -> None:
@@ -221,6 +232,19 @@ class MainTest(unittest.TestCase):
         self.assertEqual(self.readme.read_text(encoding="utf-8"), README)
         left = sorted(path.name for path in self.tmp.iterdir())
         self.assertEqual(left, ["README.md", "cv.json"])
+
+    def test_updates_a_symlinked_readme_through_its_target(self) -> None:
+        target = self.tmp / "README.real.md"
+        self.readme.rename(target)
+        self.readme.symlink_to(target)
+        self.assertEqual(self.run_main(), 0)
+        self.assertTrue(self.readme.is_symlink())
+        self.assertIn("**Technical lead**", target.read_text(encoding="utf-8"))
+
+    def test_flushes_the_new_readme_to_disk_before_swapping_it_in(self) -> None:
+        with mock.patch.object(sync_cv.os, "fsync", wraps=os.fsync) as fsync:
+            self.assertEqual(self.run_main(), 0)
+        fsync.assert_called_once()
 
     def test_keeps_the_readme_permissions(self) -> None:
         self.readme.chmod(0o640)

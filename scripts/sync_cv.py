@@ -39,7 +39,18 @@ TEXT_FIELDS = ("title", "domain", "summary")
 YEAR_MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 # Markdown and HTML would read these as markup; a table cell shows them as text.
 MARKUP = str.maketrans(
-    {"&": "&amp;", "<": "&lt;", ">": "&gt;", "[": "\\[", "]": "\\]", "|": "\\|"}
+    {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\\": "\\\\",
+        "[": "\\[",
+        "]": "\\]",
+        "|": "\\|",
+        "*": "\\*",
+        "_": "\\_",
+        "`": "\\`",
+    }
 )
 
 
@@ -154,15 +165,23 @@ def _load(source: str | None) -> object:
 
 
 def _write_atomically(path: Path, text: str) -> None:
-    """Writes beside the file, then swaps it in, so an interrupted run never truncates it."""
+    """Writes beside the file, syncs it to disk, then swaps it in.
+
+    An interrupted run or a power loss never leaves a truncated README. A symlinked
+    README is updated through its target. The directory must be writable; the mode
+    bits carry over, ownership does not (the script runs as the file's owner).
+    """
+    target = path.resolve()
     descriptor, temporary = tempfile.mkstemp(
-        dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
+        dir=target.parent, prefix=f".{target.name}.", suffix=".tmp"
     )
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
             handle.write(text)
-        os.chmod(temporary, path.stat().st_mode & 0o777)
-        os.replace(temporary, path)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, target.stat().st_mode & 0o777)
+        os.replace(temporary, target)
     except BaseException:
         Path(temporary).unlink(missing_ok=True)
         raise
